@@ -20,7 +20,18 @@ function pick<T>(arr: T[]): T { return arr[Math.floor(Math.random() * arr.length
 function shuffle<T>(arr: T[]): T[] { return [...arr].sort(() => Math.random() - 0.5); }
 function ri(min: number, max: number) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function mc(correct: string, wrongs: string[]): string[] {
-  return shuffle([correct, ...shuffle(wrongs).slice(0, 3)]);
+  const seen = new Set<string>([correct]);
+  const unique: string[] = [];
+  for (const w of shuffle(wrongs)) {
+    if (!seen.has(w)) { seen.add(w); unique.push(w); }
+    if (unique.length === 3) break;
+  }
+  let salt = 1;
+  while (unique.length < 3) {
+    const filler = `${correct} (alt ${salt++})`;
+    if (!seen.has(filler)) { seen.add(filler); unique.push(filler); }
+  }
+  return shuffle([correct, ...unique]);
 }
 
 type ProblemTemplate = () => Omit<Problem, 'id' | 'subject'>;

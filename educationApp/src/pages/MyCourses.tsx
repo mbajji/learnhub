@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { pickRandomForSubject } from '../utils/allProblems';
 import './MyCourses.css';
@@ -21,6 +21,26 @@ interface AIQuestion {
   options: string[];
   answer: string;
   explanation: string;
+}
+
+function dedupeOptions(q: AIQuestion): AIQuestion {
+  const answerKey = q.answer.trim();
+  const seen = new Set<string>([answerKey]);
+  const unique: string[] = [q.answer];
+  for (const o of q.options) {
+    if (unique.length === 4) break;
+    const key = o.trim();
+    if (!seen.has(key)) { seen.add(key); unique.push(o); }
+  }
+  let salt = 1;
+  while (unique.length < 4) {
+    const filler = `Option ${String.fromCharCode(64 + unique.length + 1)} (alt ${salt++})`;
+    if (!seen.has(filler)) { seen.add(filler); unique.push(filler); }
+  }
+  // hard cap at 4 then shuffle so the answer isn't always first
+  const capped = unique.slice(0, 4);
+  const shuffled = [...capped].sort(() => Math.random() - 0.5);
+  return { ...q, options: shuffled };
 }
 
 // ── Icons ───────────────────────────────────────────────────────────────────
@@ -60,6 +80,12 @@ export function MyCourses() {
   const [done, setDone] = useState(false);
   const [usingAI, setUsingAI] = useState(false);
 
+  // Hard reset selection/feedback whenever the question changes so old "correct" highlights can't bleed across
+  useEffect(() => {
+    setSelected(null);
+    setFeedback(null);
+  }, [qIndex]);
+
   async function openPractice(course: Course) {
     const subject = course.subject.trim();
     setPracticeModal(course);
@@ -80,11 +106,11 @@ export function MyCourses() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Generation failed');
-      setAiQuestions(data.questions);
+      setAiQuestions((data.questions as AIQuestion[]).map(dedupeOptions));
       setUsingAI(true);
     } catch {
       const local = pickRandomForSubject(subject, 10);
-      setAiQuestions(local.map(p => ({
+      setAiQuestions(local.map(p => dedupeOptions({
         question: p.question,
         options: p.options,
         answer: p.answer,
@@ -211,7 +237,7 @@ export function MyCourses() {
             )}
 
             {!loadingAI && !aiError && aiQuestions.length > 0 && !done && q && (
-              <div className="modal-question-area">
+              <div className="modal-question-area" key={qIndex}>
                 <div className="modal-progress">
                   <span className="modal-q-num">{qIndex + 1} / {aiQuestions.length}</span>
                   <div className="modal-prog-track">
@@ -220,7 +246,7 @@ export function MyCourses() {
                 </div>
                 <p className="modal-question">{q.question}</p>
                 <div className="modal-options">
-                  {q.options.map(opt => {
+                  {q.options.map((opt, i) => {
                     let cls = 'modal-option';
                     if (feedback) {
                       if (opt === q.answer) cls += ' modal-option--correct';
@@ -228,7 +254,7 @@ export function MyCourses() {
                       else cls += ' modal-option--dim';
                     } else if (selected === opt) cls += ' modal-option--selected';
                     return (
-                      <button key={opt} className={cls} onClick={() => handleAnswer(opt)} disabled={!!feedback}>
+                      <button key={`${qIndex}-${i}`} className={cls} onClick={() => handleAnswer(opt)} disabled={!!feedback}>
                         {opt}
                       </button>
                     );

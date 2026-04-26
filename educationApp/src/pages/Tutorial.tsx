@@ -10,7 +10,10 @@ interface Lesson {
   color: string;
   icon: string;
   sections: Section[];
+  videoUrl?: string;
 }
+
+const ytSearch = (q: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent('khan academy ' + q)}`;
 
 interface Section {
   heading: string;
@@ -27,6 +30,7 @@ const LESSONS: Lesson[] = [
     duration: '8 min',
     color: '#6366F1',
     icon: '📐',
+    videoUrl: ytSearch('solving linear equations'),
     sections: [
       {
         heading: 'What is a Linear Equation?',
@@ -63,6 +67,7 @@ const LESSONS: Lesson[] = [
     duration: '12 min',
     color: '#6366F1',
     icon: '⬆️',
+    videoUrl: ytSearch('quadratic formula explained'),
     sections: [
       {
         heading: 'The Standard Form',
@@ -96,6 +101,7 @@ const LESSONS: Lesson[] = [
     duration: '6 min',
     color: '#10B981',
     icon: '📐',
+    videoUrl: ytSearch('pythagorean theorem'),
     sections: [
       {
         heading: 'The Theorem',
@@ -124,6 +130,7 @@ const LESSONS: Lesson[] = [
     duration: '10 min',
     color: '#F59E0B',
     icon: '📊',
+    videoUrl: ytSearch('trigonometry sin cos tan'),
     sections: [
       {
         heading: 'SOH-CAH-TOA',
@@ -152,6 +159,7 @@ const LESSONS: Lesson[] = [
     duration: '15 min',
     color: '#EF4444',
     icon: '📈',
+    videoUrl: ytSearch('introduction to derivatives'),
     sections: [
       {
         heading: 'What is a Derivative?',
@@ -185,6 +193,7 @@ const LESSONS: Lesson[] = [
     duration: '7 min',
     color: '#8B5CF6',
     icon: '📊',
+    videoUrl: ytSearch('mean median mode statistics'),
     sections: [
       {
         heading: 'Measures of Central Tendency',
@@ -209,6 +218,284 @@ const LESSONS: Lesson[] = [
       },
     ],
   },
+
+  // ─── ENGLISH LITERATURE ────────────────────────────────────────────────────
+  {
+    id: 'literary-devices',
+    title: 'Literary Devices Explained',
+    category: 'English Literature',
+    difficulty: 'Beginner',
+    duration: '9 min',
+    color: '#3B82F6',
+    icon: '📖',
+    videoUrl: ytSearch('literary devices metaphor simile personification'),
+    sections: [
+      {
+        heading: 'Why Literary Devices Matter',
+        content: 'Authors use literary devices to create vivid imagery, deepen meaning, and engage the reader. Recognizing them helps you analyze texts and write more powerfully yourself.',
+      },
+      {
+        heading: 'Common Devices',
+        content: '• Metaphor — A direct comparison ("Time is a thief").\n• Simile — Comparison using "like" or "as" ("brave as a lion").\n• Personification — Giving human traits to non-human things ("the wind whispered").\n• Hyperbole — Exaggeration for effect ("I\'ve told you a million times").\n• Alliteration — Repeated initial consonant sounds ("Peter Piper picked").\n• Onomatopoeia — Words that sound like what they mean ("buzz", "crash").',
+      },
+      {
+        heading: 'Spotting Them in Practice',
+        content: 'Look at "The fog comes on little cat feet" by Carl Sandburg. The fog is given cat-like qualities — that\'s personification. Identifying these devices is the first step to deeper literary analysis.',
+      },
+    ],
+  },
+  {
+    id: 'essay-writing',
+    title: 'Essay Writing Fundamentals',
+    category: 'English Literature',
+    difficulty: 'Intermediate',
+    duration: '11 min',
+    color: '#3B82F6',
+    icon: '✍️',
+    videoUrl: ytSearch('how to write an essay introduction thesis'),
+    sections: [
+      {
+        heading: 'The Five-Paragraph Structure',
+        content: '1. Introduction — Hook + thesis statement.\n2-4. Body paragraphs — Each makes one main point with evidence.\n5. Conclusion — Restate thesis, summarize, end with insight.',
+      },
+      {
+        heading: 'Writing a Strong Thesis',
+        content: 'A thesis is the central argument of your essay. It should be:\n• Specific (not vague)\n• Arguable (not a fact)\n• Focused (one main idea)\n\nWeak: "Shakespeare wrote great plays."\nStrong: "In Hamlet, Shakespeare uses the play-within-a-play to expose the corrupting power of guilt."',
+      },
+      {
+        heading: 'PEEL Paragraphs',
+        content: 'Each body paragraph should follow PEEL:\n• Point — State your claim.\n• Evidence — Quote or cite the text.\n• Explain — How does the evidence support the claim?\n• Link — Connect back to the thesis.',
+      },
+    ],
+  },
+  {
+    id: 'reading-analysis',
+    title: 'Reading & Analyzing Texts',
+    category: 'English Literature',
+    difficulty: 'Beginner',
+    duration: '8 min',
+    color: '#3B82F6',
+    icon: '🔍',
+    videoUrl: ytSearch('reading comprehension analysis strategies'),
+    sections: [
+      {
+        heading: 'Active Reading',
+        content: 'Don\'t just read passively. Annotate, ask questions, and make predictions. Mark passages that surprise you, confuse you, or feel important.',
+      },
+      {
+        heading: 'SOAPSTone Method',
+        content: '• Speaker — Who is telling the story?\n• Occasion — What\'s the context?\n• Audience — Who is it for?\n• Purpose — Why was it written?\n• Subject — What is it about?\n• Tone — What\'s the attitude?\n\nApplying SOAPSTone to any text gives you a complete analytical foundation.',
+      },
+    ],
+  },
+
+  // ─── PHYSICS ───────────────────────────────────────────────────────────────
+  {
+    id: 'newtons-laws',
+    title: "Newton's Three Laws of Motion",
+    category: 'Physics',
+    difficulty: 'Beginner',
+    duration: '10 min',
+    color: '#14B8A6',
+    icon: '🚀',
+    videoUrl: ytSearch("newton's laws of motion explained"),
+    sections: [
+      {
+        heading: 'First Law: Inertia',
+        content: 'An object at rest stays at rest, and an object in motion stays in motion at constant velocity, unless acted on by a net external force.\n\nExample: A book on a table doesn\'t move until pushed.',
+      },
+      {
+        heading: 'Second Law: F = ma',
+        content: 'The acceleration of an object is directly proportional to the net force applied and inversely proportional to its mass.\n\nFormula: F = m × a',
+        example: {
+          problem: 'A 5 kg box accelerates at 2 m/s². What is the net force?',
+          steps: ['F = m × a', 'F = 5 × 2', 'F = 10 N'],
+          answer: 'F = 10 Newtons',
+        },
+      },
+      {
+        heading: 'Third Law: Action–Reaction',
+        content: 'For every action, there is an equal and opposite reaction. When you push a wall, the wall pushes back on you with the same force.\n\nThis is why rockets work — exhaust gases pushed down create an equal force pushing the rocket up.',
+      },
+    ],
+  },
+  {
+    id: 'energy-work',
+    title: 'Energy & Work',
+    category: 'Physics',
+    difficulty: 'Intermediate',
+    duration: '12 min',
+    color: '#14B8A6',
+    icon: '⚡',
+    videoUrl: ytSearch('kinetic potential energy work physics'),
+    sections: [
+      {
+        heading: 'Kinetic & Potential Energy',
+        content: 'Kinetic energy (KE) is the energy of motion: KE = ½mv²\nPotential energy (PE) is stored energy due to position: PE = mgh\n\nThe sum (KE + PE) is conserved in a closed system.',
+        example: {
+          problem: 'A 2 kg ball is dropped from 10 m. Find PE at the top. (g = 10 m/s²)',
+          steps: ['PE = m × g × h', 'PE = 2 × 10 × 10', 'PE = 200 J'],
+          answer: 'PE = 200 Joules',
+        },
+      },
+      {
+        heading: 'Work Done by a Force',
+        content: 'Work = Force × distance (when force and motion are in the same direction).\nW = F × d\n\nUnits: Joules (J). 1 Joule = 1 Newton × 1 meter.',
+      },
+      {
+        heading: 'Conservation of Energy',
+        content: 'Energy cannot be created or destroyed — only transformed. As a roller coaster falls, PE converts to KE; at the bottom, KE is highest. Friction can convert mechanical energy to heat.',
+      },
+    ],
+  },
+
+  // ─── CHEMISTRY ─────────────────────────────────────────────────────────────
+  {
+    id: 'periodic-table',
+    title: 'The Periodic Table',
+    category: 'Chemistry',
+    difficulty: 'Beginner',
+    duration: '9 min',
+    color: '#22C55E',
+    icon: '🧪',
+    videoUrl: ytSearch('periodic table elements explained'),
+    sections: [
+      {
+        heading: 'How Elements Are Organized',
+        content: 'Elements are arranged by atomic number (number of protons). Rows are called periods, columns are called groups. Elements in the same group have similar chemical properties.',
+      },
+      {
+        heading: 'Key Groups',
+        content: '• Group 1 — Alkali metals (Li, Na, K) — very reactive.\n• Group 2 — Alkaline earth metals (Mg, Ca).\n• Group 17 — Halogens (F, Cl, Br) — reactive nonmetals.\n• Group 18 — Noble gases (He, Ne, Ar) — almost inert.',
+      },
+      {
+        heading: 'Reading the Box',
+        content: 'Each element box typically shows:\n• Atomic number (top) — number of protons\n• Symbol (large letters)\n• Atomic mass (bottom) — average mass of isotopes\n\nExample: Carbon → 6 / C / 12.01',
+      },
+    ],
+  },
+  {
+    id: 'chemical-bonds',
+    title: 'Ionic vs Covalent Bonds',
+    category: 'Chemistry',
+    difficulty: 'Intermediate',
+    duration: '10 min',
+    color: '#22C55E',
+    icon: '🔗',
+    videoUrl: ytSearch('ionic vs covalent bonds chemistry'),
+    sections: [
+      {
+        heading: 'Why Atoms Bond',
+        content: 'Atoms bond to achieve a stable electron configuration — usually a full outer shell (8 electrons, the "octet rule"). They do this by either transferring or sharing electrons.',
+      },
+      {
+        heading: 'Ionic Bonds',
+        content: 'Form between a metal and a nonmetal. The metal loses electrons (becomes a positive cation), and the nonmetal gains them (becomes a negative anion). Opposite charges attract.\n\nExample: Na (loses 1 e⁻) + Cl (gains 1 e⁻) → NaCl (table salt).',
+      },
+      {
+        heading: 'Covalent Bonds',
+        content: 'Form between two nonmetals. Atoms share electrons.\n\nExample: H + H → H₂ (each shares 1 e⁻).\n\nCovalent compounds tend to have lower melting points and don\'t conduct electricity in solution.',
+      },
+    ],
+  },
+  {
+    id: 'acids-bases',
+    title: 'Acids, Bases & pH',
+    category: 'Chemistry',
+    difficulty: 'Beginner',
+    duration: '7 min',
+    color: '#22C55E',
+    icon: '⚗️',
+    videoUrl: ytSearch('acids bases pH scale chemistry'),
+    sections: [
+      {
+        heading: 'The pH Scale',
+        content: 'pH measures how acidic or basic a solution is, on a scale from 0–14:\n• pH < 7 → acidic (lemon juice ~2)\n• pH = 7 → neutral (pure water)\n• pH > 7 → basic/alkaline (bleach ~13)\n\nEach unit is a 10× difference in H⁺ concentration.',
+      },
+      {
+        heading: 'Acids and Bases Defined',
+        content: '• Acid (Brønsted-Lowry): donates H⁺ (proton).\n• Base: accepts H⁺.\n\nStrong acids (HCl, H₂SO₄) fully ionize. Weak acids (acetic acid in vinegar) only partially ionize.',
+      },
+      {
+        heading: 'Neutralization',
+        content: 'Acid + Base → Salt + Water\nExample: HCl + NaOH → NaCl + H₂O\n\nThis is why antacids relieve heartburn — the base neutralizes excess stomach acid.',
+      },
+    ],
+  },
+
+  // ─── WORLD HISTORY ─────────────────────────────────────────────────────────
+  {
+    id: 'world-war-2',
+    title: 'World War II Overview',
+    category: 'World History',
+    difficulty: 'Intermediate',
+    duration: '14 min',
+    color: '#F59E0B',
+    icon: '🌍',
+    videoUrl: ytSearch('world war 2 overview crash course'),
+    sections: [
+      {
+        heading: 'Causes',
+        content: 'WWII (1939–1945) had several major causes:\n• Treaty of Versailles humiliated Germany after WWI.\n• Great Depression destabilized economies.\n• Rise of fascism (Hitler, Mussolini) and militarism in Japan.\n• Failure of appeasement to stop Nazi expansion.',
+      },
+      {
+        heading: 'Key Turning Points',
+        content: '• 1939 — Germany invades Poland; war begins.\n• 1941 — Pearl Harbor brings the US into the war.\n• 1942 — Battle of Midway turns the Pacific tide.\n• 1944 — D-Day Normandy invasion.\n• 1945 — Germany surrenders (May); Japan surrenders (September) after atomic bombs.',
+      },
+      {
+        heading: 'Aftermath',
+        content: 'Over 70 million people died, including 6 million Jews in the Holocaust. The war led to the formation of the UN, the start of the Cold War, decolonization of Asia and Africa, and the nuclear age.',
+      },
+    ],
+  },
+  {
+    id: 'cold-war',
+    title: 'The Cold War',
+    category: 'World History',
+    difficulty: 'Intermediate',
+    duration: '12 min',
+    color: '#F59E0B',
+    icon: '🧊',
+    videoUrl: ytSearch('cold war explained crash course'),
+    sections: [
+      {
+        heading: 'What Was It?',
+        content: 'The Cold War (1947–1991) was a geopolitical and ideological standoff between the United States (capitalism, democracy) and the Soviet Union (communism). It was "cold" because the two superpowers never fought directly — but they competed through proxy wars, espionage, and the arms race.',
+      },
+      {
+        heading: 'Major Events',
+        content: '• 1949 — NATO formed (US-led alliance).\n• 1955 — Warsaw Pact formed (Soviet-led).\n• 1961 — Berlin Wall built.\n• 1962 — Cuban Missile Crisis (closest the world came to nuclear war).\n• 1969 — US lands on the moon, winning the space race.\n• 1989 — Berlin Wall falls.\n• 1991 — Soviet Union dissolves.',
+      },
+      {
+        heading: 'Legacy',
+        content: 'The Cold War shaped global politics, technology (the internet originated from US defense research), and culture for decades. Many ongoing tensions trace back to Cold War-era alliances and conflicts.',
+      },
+    ],
+  },
+  {
+    id: 'ancient-civilizations',
+    title: 'Ancient Civilizations',
+    category: 'World History',
+    difficulty: 'Beginner',
+    duration: '10 min',
+    color: '#F59E0B',
+    icon: '🏛️',
+    videoUrl: ytSearch('ancient civilizations egypt mesopotamia rome'),
+    sections: [
+      {
+        heading: 'Mesopotamia (~3500 BCE)',
+        content: 'Often called the "cradle of civilization." Located between the Tigris and Euphrates rivers (modern Iraq). Sumerians invented cuneiform writing, the wheel, and the first cities (e.g., Ur).',
+      },
+      {
+        heading: 'Ancient Egypt (~3100 BCE)',
+        content: 'Centered on the Nile River. Famous for pharaohs, hieroglyphics, mummification, and the pyramids — the Great Pyramid of Giza is one of the Seven Wonders of the Ancient World.',
+      },
+      {
+        heading: 'Greece & Rome',
+        content: 'Greece (~800 BCE) gave us democracy (Athens), philosophy (Socrates, Plato, Aristotle), and the Olympics. Rome (~753 BCE–476 CE) built an empire that shaped law, engineering (aqueducts, roads), and Latin-based languages.',
+      },
+    ],
+  },
 ];
 
 const DIFFICULTY_COLORS = {
@@ -221,7 +508,7 @@ export function Tutorial() {
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [activeSection, setActiveSection] = useState(0);
   const [completed, setCompleted] = useState<Set<string>>(() => {
-    return new Set(JSON.parse(localStorage.getItem('mathrise_completed') || '[]'));
+    return new Set(JSON.parse(localStorage.getItem('learnhub_completed_v2') || '[]'));
   });
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
 
@@ -240,7 +527,7 @@ export function Tutorial() {
     const next = new Set(completed);
     next.add(id);
     setCompleted(next);
-    localStorage.setItem('mathrise_completed', JSON.stringify([...next]));
+    localStorage.setItem('learnhub_completed_v2', JSON.stringify([...next]));
   }
 
   if (activeLesson) {
@@ -262,6 +549,18 @@ export function Tutorial() {
             </div>
             {isDone && <span className="done-badge">✅ Completed</span>}
           </div>
+
+          {activeLesson.videoUrl && (
+            <a
+              className="watch-video-btn"
+              href={activeLesson.videoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ background: activeLesson.color }}
+            >
+              ▶ Watch related videos on YouTube
+            </a>
+          )}
 
           <div className="section-progress">
             {activeLesson.sections.map((_, i) => (
@@ -377,6 +676,7 @@ export function Tutorial() {
           >
             <div className="lesson-card-top" style={{ background: lesson.color + '18', borderColor: lesson.color + '40' }}>
               <span className="lesson-icon">{lesson.icon}</span>
+              {lesson.videoUrl && <span className="video-badge" title="Includes video">▶</span>}
               {completed.has(lesson.id) && <span className="lesson-check">✓</span>}
             </div>
             <div className="lesson-card-body">

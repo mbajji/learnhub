@@ -2,6 +2,43 @@
   max-width: 900px;
 }
 
+.watch-video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.6rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s, transform 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.watch-video-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.video-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: #DC2626;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.lesson-card-top {
+  position: relative;
+}
+
 .tutorial-header {
   display: flex;
   justify-content: space-between;

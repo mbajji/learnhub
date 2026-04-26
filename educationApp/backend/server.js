@@ -38,9 +38,14 @@ app.post('/api/scores', (req, res) => {
     return res.status(400).json({ error: 'Name is required' });
   }
   const db = readDb();
+  const trimmedName = name.trim();
+  // Drop any existing entry with the same name (case-insensitive) so each player has only one row
+  db.leaderboard = db.leaderboard.filter(
+    e => e.name.trim().toLowerCase() !== trimmedName.toLowerCase()
+  );
   const entry = {
     id: Date.now(),
-    name: name.trim(),
+    name: trimmedName,
     score: Math.round(score),
     correct,
     total,
