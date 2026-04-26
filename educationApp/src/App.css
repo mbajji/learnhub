@@ -1,0 +1,19 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #F5F3FF;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: 240px;
+  padding: 2.5rem 2.5rem 2.5rem 2rem;
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0;
+    padding: 1.25rem 1rem 80px;
+  }
+}

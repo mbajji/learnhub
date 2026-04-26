@@ -1,0 +1,84 @@
+{
+  "leaderboard": [
+    {
+      "id": 1,
+      "name": "Aisha Patel",
+      "score": 1280,
+      "correct": 9,
+      "total": 10,
+      "timeUsed": 86,
+      "subject": "Mixed",
+      "date": "4/25/2026"
+    },
+    {
+      "id": 2,
+      "name": "Marcus Johnson",
+      "score": 1150,
+      "correct": 8,
+      "total": 10,
+      "timeUsed": 112,
+      "subject": "Math",
+      "date": "4/25/2026"
+    },
+    {
+      "id": 3,
+      "name": "Lily Chen",
+      "score": 1090,
+      "correct": 8,
+      "total": 10,
+      "timeUsed": 130,
+      "subject": "Mixed",
+      "date": "4/25/2026"
+    },
+    {
+      "id": 4,
+      "name": "Derek Williams",
+      "score": 950,
+      "correct": 7,
+      "total": 10,
+      "timeUsed": 145,
+      "subject": "Science",
+      "date": "4/25/2026"
+    },
+    {
+      "id": 5,
+      "name": "Sofia Rodriguez",
+      "score": 880,
+      "correct": 7,
+      "total": 10,
+      "timeUsed": 160,
+      "subject": "Mixed",
+      "date": "4/25/2026"
+    },
+    {
+      "id": 6,
+      "name": "Noah Kim",
+      "score": 750,
+      "correct": 6,
+      "total": 10,
+      "timeUsed": 175,
+      "subject": "English",
+      "date": "4/25/2026"
+    },
+    {
+      "id": 1777188636180,
+      "name": "Rachel",
+      "score": 828,
+      "correct": 5,
+      "total": 10,
+      "timeUsed": 16,
+      "subject": "Mixed",
+      "date": "4/26/2026"
+    },
+    {
+      "id": 1777188942667,
+      "name": "Maheswari",
+      "score": 708,
+      "correct": 4,
+      "total": 10,
+      "timeUsed": 26,
+      "subject": "Mixed",
+      "date": "4/26/2026"
+    }
+  ]
+}
